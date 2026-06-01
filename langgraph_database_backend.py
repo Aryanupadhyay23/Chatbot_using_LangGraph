@@ -11,20 +11,13 @@ import sqlite3
 
 load_dotenv()
 
-google_api_key = os.getenv("GOOGLE_API_KEY")
+alpha_vantage_api = os.getenv("alpha_vantage_api")
 groq_api_key = os.getenv("GROQ_API_KEY")
 
-model1 = ChatGroq(
+llm = ChatGroq(
     model="llama-3.3-70b-versatile",  # or openai/gpt-oss-120b
     streaming=True,
     api_key=groq_api_key
-)
-
-model = ChatGoogleGenerativeAI(
-    model="gemini-3.1-flash-lite", 
-    temperature=1.0,
-    max_retries=2,
-    google_api_key=google_api_key 
 )
 
 class ChatState(TypedDict):
@@ -33,7 +26,7 @@ class ChatState(TypedDict):
 def chat_node(state: ChatState):
     messages = state["messages"]
 
-    response = model.invoke(messages)
+    response = llm.invoke(messages)
 
     return {
         "messages": [response]

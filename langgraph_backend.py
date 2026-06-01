@@ -14,7 +14,7 @@ google_api_key = os.getenv("GOOGLE_API_KEY")
 groq_api_key = os.getenv("GROQ_API_KEY")
 
 model1 = ChatGroq(
-    model="llama-3.3-70b-versatile",  # or openai/gpt-oss-120b
+    model="openai/gpt-oss-120b ",  # or llama-3.3-70b-versatile
     streaming=True,
     api_key=groq_api_key
 )
