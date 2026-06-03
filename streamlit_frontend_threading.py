@@ -179,7 +179,7 @@ if user_input:
                 node = metadata.get("langgraph_node", "")
                 yield node, message_chunk
 
-        # Process each chunk──────────────
+        # Process each chunk
         for node, message_chunk in raw_stream():
 
             # 1 AI decided to call a tool → show tool name + args
